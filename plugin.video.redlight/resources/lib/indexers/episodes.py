@@ -942,6 +942,7 @@ def _build_single_episode(list_type, params={}):
 			item_list = airing_today + item_list
 		else:
 			item_list.sort(key=lambda i: i['sort_order'])
+			process_data = None  # only the calendar sort-failure path below reprocesses (#348)
 			if list_type_compare in ('trakt_calendar', 'trakt_recently_aired', 'mdblist_calendar', 'punchplay_calendar', 'simkl_calendar', 'simkl_public_calendar'):
 				if list_type_compare in ('trakt_calendar', 'mdblist_calendar', 'punchplay_calendar', 'simkl_calendar', 'simkl_public_calendar'): reverse = settings.calendar_sort_order() == 0
 				else: reverse = True
